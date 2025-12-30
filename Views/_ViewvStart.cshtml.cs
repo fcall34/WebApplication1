@@ -1,13 +1,12 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
-namespace WebApplication1.Pages
+namespace WebApplication1.Views
 {
-    public class IndexModel : PageModel
+    public class _ViewvStartModel : PageModel
     {
         public void OnGet()
         {
-
         }
     }
 }

@@ -23,11 +23,13 @@ namespace WebApplication1.Areas.Identity.Pages.Account
     {
         private readonly SignInManager<WebApplication1User> _signInManager;
         private readonly ILogger<LoginModel> _logger;
+        private readonly UserManager<WebApplication1User> _userManager;
 
-        public LoginModel(SignInManager<WebApplication1User> signInManager, ILogger<LoginModel> logger)
+        public LoginModel(SignInManager<WebApplication1User> signInManager, ILogger<LoginModel> logger, UserManager<WebApplication1User> userManager)
         {
             _signInManager = signInManager;
             _logger = logger;
+            _userManager = userManager;
         }
 
         /// <summary>
@@ -116,8 +118,24 @@ namespace WebApplication1.Areas.Identity.Pages.Account
                 var result = await _signInManager.PasswordSignInAsync(Input.Email, Input.Password, Input.RememberMe, lockoutOnFailure: false);
                 if (result.Succeeded)
                 {
+                    var user = await _userManager.FindByEmailAsync(Input.Email);
+
+                    if (user.UserType == 1)
+                    {
+                        return RedirectToAction("Index", "Cliente");
+                       
+
+                    }
+
+                    if (user.UserType == 2) {
+                        return RedirectToAction("Index", "Proveedor");
+                       
+                    }
+
                     _logger.LogInformation("User logged in.");
-                    return LocalRedirect(returnUrl);
+
+
+
                 }
                 if (result.RequiresTwoFactor)
                 {
